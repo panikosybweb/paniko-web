@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-paniko: #8003B2;
+  --color-paniko-light: #9B3FCF;
+  --color-paniko-dark: #5C0282;
+  --color-dark: #0D0B0E;
+  --color-dark-card: #151218;
+  --color-dark-border: #1E1A24;
+  --color-dark-surface: #1A1620;
+  --color-white: #F8F6FA;
+  --color-gray-100: #EDEBF0;
+  --color-gray-200: #D9D5DE;
+  --color-gray-400: #9B95A3;
+  --color-gray-600: #5A5462;
+  --font-sans: "Inter", "Helvetica Neue", sans-serif;
+  --font-display: "HEAVITAS", "Impact", "Arial Black", sans-serif;
+
+  /* Emil's custom easing curves */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-expo: cubic-bezier(0.87, 0, 0.13, 1);
+  --ease-spring: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@font-face {
+  font-family: "HEAVITAS";
+  src: url("/fonts/heavitas.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--color-dark);
+  color: var(--color-white);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: var(--color-paniko);
+  color: var(--color-white);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-paniko);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-paniko-light);
+}
+
+/* Emil: Button press feedback */
+button, a {
+  transition: transform 160ms var(--ease-spring);
+}
+
+button:active, a:active {
+  transform: scale(0.97);
+}
+
+/* Emil: prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Design-Taste: Touch device hover states */
+@media (hover: hover) and (pointer: fine) {
+  button:hover, a:hover {
+    transform: scale(1.02);
+  }
+}
